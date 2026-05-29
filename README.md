@@ -1,315 +1,435 @@
-# HTML Interview / Study Questions
+# HTML Theory Questions
 
-## Q1. What is HTML and what is the difference between HTML and HTML5?
+## Q0. What is HTML and what is the difference between HTML and HTML5?
 
-**HTML (HyperText Markup Language)** is the standard language used to create and structure web pages. It defines elements like headings, paragraphs, images, links, tables, and forms.
+HTML (HyperText Markup Language) is the standard language used to create web pages. It structures content such as headings, paragraphs, images, and links.
 
-### Difference Between HTML and HTML5
+HTML5 is the latest version of HTML. It introduced new semantic tags, multimedia support, better forms, and APIs without needing extra plugins.
 
-| HTML                                 | HTML5                                              |
-| ------------------------------------ | -------------------------------------------------- |
-| Older version of HTML                | Latest version of HTML                             |
-| Limited multimedia support           | Built-in support for audio and video               |
-| Required external plugins like Flash | No need for plugins                                |
-| Less semantic structure              | Introduced semantic tags                           |
-| Limited APIs                         | Added APIs like Geolocation, Canvas, Local Storage |
+### Differences:
 
-### Example
+* HTML5 supports audio and video directly.
+* HTML5 introduced semantic tags like `<header>` and `<article>`.
+* HTML5 supports local storage and modern APIs.
+* Older HTML versions relied more on plugins like Flash.
+
+Example:
 
 ```html
-<!DOCTYPE html>
-<html>
-<head>
-    <title>HTML5 Example</title>
-</head>
-<body>
-    <video controls>
-        <source src="video.mp4" type="video/mp4">
-    </video>
-</body>
-</html>
+<video controls>
+  <source src="movie.mp4" type="video/mp4">
+</video>
 ```
 
 ---
 
-## Q2. What are semantic HTML tags? Why are they important in web development?
+## Q1. What are semantic HTML tags? Why are they important in web development?
 
-Semantic HTML tags clearly describe the meaning of the content inside them.
+Semantic tags clearly describe the meaning of content to browsers and developers.
 
-### Examples of Semantic Tags
+Examples:
 
 * `<header>`
-* `<nav>`
-* `<section>`
-* `<article>`
-* `<aside>`
 * `<footer>`
+* `<article>`
+* `<section>`
 
-### Importance
+They are important because:
 
-* Improves readability of code
-* Helps search engines understand content (SEO)
-* Improves accessibility for screen readers
-* Makes maintenance easier
+* Improve SEO
+* Make code easier to read
+* Help screen readers for accessibility
 
-### Example
+Example:
 
 ```html
 <header>
-    <h1>My Website</h1>
+  <h1>My Website</h1>
 </header>
-
-<nav>
-    <a href="#">Home</a>
-    <a href="#">About</a>
-</nav>
-
-<section>
-    <article>
-        <h2>Blog Post</h2>
-        <p>This is a blog article.</p>
-    </article>
-</section>
-
-<footer>
-    <p>Copyright 2026</p>
-</footer>
 ```
 
 ---
 
-## Q3. What is the difference between `<div>` and `<span>` tags?
+## Q2. What is the difference between `<div>` and `<span>` tags?
 
-| `<div>`                          | `<span>`                     |
-| -------------------------------- | ---------------------------- |
-| Block-level element              | Inline element               |
-| Takes full width                 | Takes only required width    |
-| Used for larger sections/layouts | Used for small text styling  |
-| Starts on a new line             | Does not start on a new line |
+`<div>` is a block-level element used for larger sections of content.
 
-### Example
+`<span>` is an inline element used for styling small parts of text.
+
+Example:
 
 ```html
-<div style="background: lightblue;">
-    This is a div element
+<div>
+  <p>This is inside a div.</p>
 </div>
 
-<p>
-    This is a <span style="color:red;">span element</span>.
-</p>
+<p>This is <span style="color:red;">red</span> text.</p>
 ```
 
 ---
 
-## Q4. Explain the difference between block-level elements and inline elements.
+## Q3. Explain the difference between block-level elements and inline elements.
 
-### Block-Level Elements
+### Block-level elements:
 
 * Start on a new line
-* Take full width available
-* Can contain inline and block elements
+* Take full width
 
 Examples:
-
-* `<div>`
-* `<p>`
-* `<h1>`
-* `<section>`
-
-### Inline Elements
-
-* Do not start on a new line
-* Take only necessary width
-* Usually used inside block elements
-
-Examples:
-
-* `<span>`
-* `<a>`
-* `<strong>`
-* `<img>`
-
-### Example
 
 ```html
-<p>This is a block-level element.</p>
+<div>, <p>, <h1>
+```
 
-<span>This is inline.</span>
-<a href="#">This is also inline.</a>
+### Inline elements:
+
+* Stay in the same line
+* Take only needed width
+
+Examples:
+
+```html
+<span>, <a>, <strong>
 ```
 
 ---
 
-## Q5. What is the purpose of the DOCTYPE declaration in HTML?
+## Q4. What is the purpose of the DOCTYPE declaration in HTML?
 
-The `<!DOCTYPE html>` declaration tells the browser which version of HTML is being used.
+The `<!DOCTYPE html>` declaration tells the browser that the document uses HTML5.
 
-### Purpose
+It helps browsers render pages correctly.
 
-* Ensures the browser renders the page correctly
-* Enables standards mode
-* Prevents compatibility issues
-
-### Example
+Example:
 
 ```html
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Document</title>
+  <title>Page</title>
 </head>
 <body>
-    <h1>Hello World</h1>
 </body>
 </html>
 ```
 
 ---
 
-## Q6. What is the difference between `id` and `class` attributes?
+## Q5. What is the difference between `id` and `class` attributes?
 
-| `id`                                     | `class`                    |
-| ---------------------------------------- | -------------------------- |
-| Unique identifier                        | Reusable identifier        |
-| Used for one element                     | Used for multiple elements |
-| Accessed with `#` in CSS                 | Accessed with `.` in CSS   |
-| JavaScript often targets unique elements | Used for styling groups    |
+### id
 
-### Example
+* Unique for one element
+* Used for specific styling or JavaScript
+
+### class
+
+* Can be used on multiple elements
+* Used for reusable styles
+
+Example:
 
 ```html
-<h1 id="mainHeading">Welcome</h1>
+<h1 id="title">Welcome</h1>
 
 <p class="text">Paragraph 1</p>
 <p class="text">Paragraph 2</p>
 ```
 
-```css
-#mainHeading {
-    color: blue;
-}
-
-.text {
-    font-size: 18px;
-}
-```
-
 ---
 
-## Q7. How do you create a form in HTML? Which input types are commonly used?
+## Q6. How do you create a form in HTML? Which input types are commonly used?
 
-Forms are created using the `<form>` tag to collect user input.
+Forms are created using the `<form>` tag.
 
-### Common Input Types
+Common input types:
 
-* `text`
-* `email`
-* `password`
-* `number`
-* `radio`
-* `checkbox`
-* `file`
-* `submit`
+* text
+* email
+* password
+* number
+* checkbox
+* radio
+* submit
 
-### Example
+Example:
 
 ```html
-<form action="/submit" method="post">
-
-    <label>Name:</label>
-    <input type="text" name="name">
-
-    <label>Email:</label>
-    <input type="email" name="email">
-
-    <label>Password:</label>
-    <input type="password" name="password">
-
-    <input type="submit" value="Register">
-
+<form>
+  <input type="text" placeholder="Name">
+  <input type="email" placeholder="Email">
+  <input type="password" placeholder="Password">
+  <input type="submit">
 </form>
 ```
 
 ---
 
-## Q8. What are meta tags in HTML and why are they used?
+## Q7. What are meta tags in HTML and why are they used?
 
-Meta tags provide information about the webpage to browsers and search engines.
+Meta tags provide information about the webpage.
 
-### Uses of Meta Tags
+They are used for:
 
-* Define character encoding
-* Improve SEO
-* Control viewport for responsive design
-* Provide page description
+* SEO
+* Character encoding
+* Responsive design
+* Browser instructions
 
-### Example
+Example:
 
 ```html
-<head>
-    <meta charset="UTF-8">
-    <meta name="description" content="HTML Tutorial">
-    <meta name="keywords" content="HTML, CSS, JavaScript">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-</head>
+<meta charset="UTF-8">
+<meta name="description" content="HTML tutorial">
 ```
 
 ---
 
-## Q9. Explain the purpose of the `alt` attribute in the `<img>` tag.
+## Q8. Explain the purpose of the alt attribute in the `<img>` tag.
 
-The `alt` attribute provides alternative text for an image.
+The `alt` attribute provides alternative text if an image cannot load.
 
-### Purpose
+It also improves accessibility for screen readers.
 
-* Improves accessibility
-* Helps screen readers
-* Displays text if image fails to load
-* Improves SEO
-
-### Example
+Example:
 
 ```html
-<img src="cat.jpg" alt="A cute white cat sitting on a sofa">
+<img src="cat.jpg" alt="White cat sitting on a chair">
 ```
 
 ---
 
-## Q10. How do you make an image clickable in HTML?
+## Q9. How do you make an image clickable in HTML?
 
-You can make an image clickable by placing the `<img>` tag inside an `<a>` tag.
+You can place an image inside an anchor `<a>` tag.
 
-### Example
+Example:
 
 ```html
 <a href="https://example.com">
-    <img src="logo.png" alt="Website Logo">
+  <img src="logo.png" alt="Logo">
 </a>
 ```
 
-When the user clicks the image, the link opens.
+---
+
+## Q10. What is the difference between JPG, PNG, SVG, and WebP image formats in web development?
+
+### JPG
+
+* Small file size
+* Best for photos
+
+### PNG
+
+* Supports transparency
+* Better quality images
+
+### SVG
+
+* Vector format
+* Scales without losing quality
+
+### WebP
+
+* Modern format
+* Smaller size with good quality
 
 ---
 
-## Q11. What is the difference between JPG, PNG, SVG, and WebP image formats in web development?
+## Q11. What are semantic tags introduced in HTML5 such as `<header>`, `<footer>`, `<section>`, and `<article>`?
 
-| Format   | Features                                      | Best Use                     |
-| -------- | --------------------------------------------- | ---------------------------- |
-| JPG/JPEG | Compressed, smaller size, lossy quality       | Photos                       |
-| PNG      | Lossless quality, supports transparency       | Logos and transparent images |
-| SVG      | Vector format, scalable without quality loss  | Icons and illustrations      |
-| WebP     | Modern format, smaller size with good quality | Web optimization             |
+These tags describe webpage structure clearly.
 
-### Examples
+### `<header>`
+
+Top section of a page
+
+### `<footer>`
+
+Bottom section of a page
+
+### `<section>`
+
+Groups related content
+
+### `<article>`
+
+Independent content like blog posts
+
+Example:
 
 ```html
-<img src="photo.jpg" alt="JPG Example">
-
-<img src="logo.png" alt="PNG Example">
-
-<img src="icon.svg" alt="SVG Example">
-
-<img src="banner.webp" alt="WebP Example">
+<article>
+  <h2>News Article</h2>
+  <p>Content goes here.</p>
+</article>
 ```
 
-### Summary
+---
+
+## Q12. What is the difference between `<script>`, async, and defer in HTML?
+
+### Normal script
+
+Stops HTML parsing until script loads.
+
+### async
+
+Loads script in parallel and executes immediately after download.
+
+### defer
+
+Loads script in parallel but executes after HTML parsing is complete.
+
+Example:
+
+```html
+<script src="app.js"></script>
+
+<script async src="app.js"></script>
+
+<script defer src="app.js"></script>
+```
+
+---
+
+## Q13. How do you embed audio and video in HTML5?
+
+HTML5 provides `<audio>` and `<video>` tags.
+
+Example:
+
+```html
+<audio controls>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<video controls width="400">
+  <source src="movie.mp4" type="video/mp4">
+</video>
+```
+
+---
+
+## Q14. What is the difference between relative paths and absolute paths in HTML?
+
+### Relative path
+
+Points to files inside the project folder.
+
+Example:
+
+```html
+<img src="images/photo.jpg">
+```
+
+### Absolute path
+
+Uses the complete URL.
+
+Example:
+
+```html
+<img src="https://example.com/photo.jpg">
+```
+
+---
+
+## Q15. What are data attributes in HTML (`data-*`)? Where are they used?
+
+Data attributes store custom information inside HTML elements.
+
+They are commonly used with JavaScript.
+
+Example:
+
+```html
+<button data-id="101">Buy</button>
+```
+
+JavaScript can access this value later.
+
+---
+
+## Q16. What is the purpose of the viewport meta tag in responsive web design?
+
+The viewport tag helps websites display properly on mobile devices.
+
+Example:
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+```
+
+It makes layouts responsive and mobile-friendly.
+
+---
+
+## Q17. How can you improve SEO using HTML?
+
+SEO can be improved by:
+
+* Using semantic tags
+* Adding meta descriptions
+* Using proper heading structure
+* Writing meaningful alt text
+* Using descriptive titles
+
+Example:
+
+```html
+<title>Learn HTML Basics</title>
+<meta name="description" content="Beginner HTML tutorial">
+```
+
+---
+
+## Q18. What are accessibility best practices in HTML?
+
+Accessibility makes websites usable for everyone.
+
+Best practices:
+
+* Use semantic HTML
+* Add alt text to images
+* Use labels for forms
+* Ensure keyboard navigation
+* Maintain proper heading order
+
+Example:
+
+```html
+<label for="email">Email</label>
+<input type="email" id="email">
+```
+
+---
+
+## Q19. What is the difference between `<strong>` vs `<b>` and `<em>` vs `<i>` tags?
+
+### `<strong>`
+
+Shows strong importance.
+
+### `<b>`
+
+Makes text bold only.
+
+### `<em>`
+
+Adds emphasis.
+
+### `<i>`
+
+Makes text italic only.
+
+Example:
+
+```html
+<strong>Important text</strong>
+<b>Bold text</b>
+
+<em>Emphasized text</em>
+<i>Italic text</i>
+```
